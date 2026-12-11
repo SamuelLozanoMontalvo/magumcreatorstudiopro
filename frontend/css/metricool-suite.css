@@ -9,8 +9,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(8px);
+  background: rgba(7, 4, 12, 0.78);
+  backdrop-filter: blur(10px);
   z-index: 99999;
   display: flex;
   align-items: center;
@@ -19,24 +19,24 @@
 }
 
 .metricool-composer-modal {
+  position: relative;
   width: 95vw;
   max-width: 1100px;
   height: 88vh;
   max-height: 820px;
-  background: #ffffff;
-  border-radius: 14px;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+  background: var(--bg-glass-strong);
+  border-radius: var(--radius-bento);
+  border: 1px solid var(--border-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 32px 72px rgba(0, 0, 0, 0.62),
+    0 0 40px -12px rgba(255, 0, 219, 0.22);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  color: #1e293b;
+  color: var(--text-main);
   font-family: inherit;
-}
-
-body.dark-mode .metricool-composer-modal {
-  background: #111827;
-  color: #f1f5f9;
-  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .metricool-composer-header {
@@ -44,10 +44,7 @@ body.dark-mode .metricool-composer-modal {
   align-items: center;
   justify-content: space-between;
   padding: 14px 22px;
-  border-bottom: 1px solid #e2e8f0;
-}
-body.dark-mode .metricool-composer-header {
-  border-bottom-color: #1f2937;
+  border-bottom: 1px solid var(--border-color);
 }
 
 .composer-header-left {
@@ -104,11 +101,8 @@ body.dark-mode .btn-metricool-close:hover {
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid var(--border-color);
   overflow-y: auto;
-}
-body.dark-mode .metricool-editor-column {
-  border-right-color: #1f2937;
 }
 
 .metricool-post-types-bar {
@@ -258,17 +252,13 @@ body.dark-mode .btn-editor-notes {
 .metricool-textarea-box {
   flex: 1;
   min-height: 240px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--bg-input);
   overflow: hidden;
   margin-bottom: 12px;
-}
-body.dark-mode .metricool-textarea-box {
-  background: #1e293b;
-  border-color: #334155;
 }
 .metricool-textarea {
   flex: 1;
@@ -287,12 +277,8 @@ body.dark-mode .metricool-textarea-box {
   align-items: center;
   justify-content: space-between;
   padding: 8px 12px;
-  border-top: 1px solid #f1f5f9;
-  background: #f8fafc;
-}
-body.dark-mode .metricool-textarea-toolbar {
-  border-top-color: #334155;
-  background: #111827;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-subtle);
 }
 .toolbar-left-tools {
   display: flex;
@@ -430,15 +416,13 @@ body.dark-mode .schedule-pill-box {
 
 .split-publish-button-group {
   display: flex;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
-  background: #0f172a;
-}
-body.dark-mode .split-publish-button-group {
-  background: #ff00db;
+  background: linear-gradient(135deg, var(--brand-magenta) 0%, var(--brand-magenta-deep) 100%);
+  box-shadow: var(--cta-shadow);
 }
 .btn-metricool-publish-main {
-  background: #0f172a;
+  background: transparent;
   color: #ffffff;
   border: none;
   padding: 9px 18px;
@@ -446,9 +430,6 @@ body.dark-mode .split-publish-button-group {
   font-weight: 700;
   cursor: pointer;
   transition: opacity 0.2s;
-}
-body.dark-mode .btn-metricool-publish-main {
-  background: #ff00db;
 }
 .btn-metricool-publish-main:hover {
   opacity: 0.9;
@@ -464,14 +445,11 @@ body.dark-mode .btn-metricool-publish-main {
 
 /* Right Preview Column (Screenshot 3 Mockup) */
 .metricool-preview-column {
-  background: #f8fafc;
+  background: var(--bg-app);
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-}
-body.dark-mode .metricool-preview-column {
-  background: #0b0f19;
 }
 
 .preview-column-top {
@@ -515,17 +493,13 @@ body.dark-mode .btn-device-toggle.active {
 
 /* Facebook Feed Mockup Card */
 .metricool-mockup-card {
-  background: #ffffff;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-card);
+  box-shadow: var(--card-shadow);
   overflow: hidden;
   margin-bottom: 16px;
   transition: max-width 0.3s;
-}
-body.dark-mode .metricool-mockup-card {
-  background: #1e293b;
-  border-color: #334155;
 }
 .metricool-mockup-card.mobile-view {
   max-width: 320px;
@@ -677,7 +651,7 @@ body.dark-mode .inbox-status-tabs {
   position: relative;
 }
 .inbox-status-tab.active {
-  color: #0284c7;
+  color: var(--brand-magenta);
   font-weight: 700;
 }
 .inbox-status-tab.active::after {
@@ -687,7 +661,7 @@ body.dark-mode .inbox-status-tabs {
   left: 0;
   width: 100%;
   height: 2px;
-  background: #0284c7;
+  background: var(--brand-magenta);
 }
 
 /* Empty state illustration */

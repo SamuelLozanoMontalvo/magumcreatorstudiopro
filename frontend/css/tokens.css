@@ -1,0 +1,177 @@
+/* ==========================================================================
+   MAGUM CREATOR STUDIO - DESIGN SYSTEM TOKENS
+   Fusión: Dark Luxury Studio (A) + MAGUM Glass & Glow (B) + Creator Bento Pro (C)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Silverspoon';
+  src: local('Silverspoon-BoldItalic'), local('Silverspoon Bold Italic'), local('Silverspoon');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silverspoon';
+  src: local('Silverspoon-Regular'), local('Silverspoon');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Paleta Oficial MAGUM */
+  --brand-magenta: #FF00DB;
+  --brand-magenta-soft: #FF4CE6;
+  --brand-magenta-deep: #B800A2;
+  --brand-magenta-tint: rgba(255, 0, 219, 0.11);
+  --brand-magenta-glow: rgba(255, 0, 219, 0.28);
+
+  --brand-gold: #FDD344;
+  --brand-gold-hover: #F5C82E;
+  --brand-gold-tint: rgba(253, 211, 68, 0.12);
+
+  --brand-indigo: #210087;
+  --brand-violet: #6D28D9;
+  --brand-cream: #F8F3EB;
+  --brand-deep: #06050A;
+
+  /* Modo Claro Editorial (Alternativo) */
+  --bg-app: #F6F4F9;
+  --bg-sidebar: rgba(255, 255, 255, 0.92);
+  --bg-card: #FFFFFF;
+  --bg-elevated: #FFFFFF;
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
+  --bg-subtle: #F2EDF7;
+  --bg-input: #FAF8FC;
+
+  --border-color: #E6DFEC;
+  --border-card: #EAE3F0;
+  --border-strong: #D4C8E0;
+  --border-spotlight: rgba(255, 0, 219, 0.34);
+
+  --text-main: #0D0714;
+  --text-secondary: #342A42;
+  --text-muted: #655975;
+
+  /* Estados Semánticos */
+  --status-online: #10B981;
+  --status-warning: #F59E0B;
+  --status-danger: #EF4444;
+  --status-inactive: #94A3B8;
+
+  --chart-completed: #10B981;
+  --chart-opened: #FF00DB;
+
+  /* Tipografía */
+  --font-brand: 'Silverspoon-BoldItalic', 'Silverspoon', 'Plus Jakarta Sans', 'Montserrat', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Inter', 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  /* Radios, Blur y Elevación */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-bento: 22px;
+  --radius-pill: 9999px;
+  --glass-blur: blur(18px);
+
+  --card-shadow: 0 2px 12px -2px rgba(13, 7, 20, 0.05), 0 1px 3px rgba(13, 7, 20, 0.03);
+  --card-shadow-hover: 0 16px 36px -10px rgba(13, 7, 20, 0.12), 0 0 0 1px rgba(255, 0, 219, 0.2);
+  --cta-shadow: 0 8px 24px -6px rgba(255, 0, 219, 0.42);
+  --ambient-glow-bg: radial-gradient(circle at 90% 10%, rgba(255, 0, 219, 0.06) 0%, transparent 42%);
+
+  --sidebar-width: 260px;
+  --transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   MODO OSCURO PRINCIPAL: DARK LUXURY STUDIO + GLASS & GLOW + BENTO PRO
+   ========================================================================== */
+body.dark-mode,
+body.animated-login-body {
+  --bg-app: #06050A;
+  --bg-deep: #06050A;
+  --bg-sidebar: rgba(12, 9, 20, 0.84);
+  --bg-card: rgba(17, 13, 28, 0.82);
+  --bg-elevated: rgba(24, 18, 39, 0.92);
+  --bg-glass: rgba(17, 13, 28, 0.68);
+  --bg-glass-strong: rgba(20, 15, 34, 0.88);
+  --bg-subtle: rgba(255, 255, 255, 0.04);
+  --bg-input: rgba(13, 10, 22, 0.9);
+
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-card: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 0, 219, 0.3);
+  --border-spotlight: rgba(255, 0, 219, 0.44);
+  --border-input: rgba(255, 255, 255, 0.12);
+
+  --text-main: #FAFAFC;
+  --text-secondary: #DED7EA;
+  --text-muted: #9A90AC;
+
+  --chart-completed: #10B981;
+  --chart-opened: #FF4CE6;
+
+  --card-shadow:
+    0 10px 30px -8px rgba(0, 0, 0, 0.58),
+    0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
+  --card-shadow-hover:
+    0 20px 44px -10px rgba(0, 0, 0, 0.72),
+    0 0 28px -4px rgba(255, 0, 219, 0.2),
+    0 1px 0 0 rgba(255, 255, 255, 0.09) inset;
+  --cta-shadow: 0 10px 28px -6px rgba(255, 0, 219, 0.5);
+
+  --ambient-glow-bg:
+    radial-gradient(ellipse 60% 45% at 88% 0%, rgba(255, 0, 219, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 10% 100%, rgba(33, 0, 135, 0.18) 0%, transparent 70%);
+}
+
+/* Fondo ambiental sutil para toda la app */
+body.dark-mode.dashboard-body,
+body.dark-mode.admin-body {
+  background-color: var(--bg-app);
+  background-image: var(--ambient-glow-bg);
+  background-attachment: fixed;
+}
+
+/* Números tabulares en KPIs, estadísticas y montos */
+.metric-value,
+.stat-number,
+.kpi-value,
+.billing-amount,
+.account-id {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accesibilidad y selección */
+::selection {
+  background: rgba(255, 0, 219, 0.28);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-magenta);
+  outline-offset: 2px;
+}
+
+/* Scrollbar refinado */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 144, 172, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 0, 219, 0.45);
+}

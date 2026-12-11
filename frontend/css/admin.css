@@ -1,64 +1,6 @@
 /* ==========================================================================
-   MAGUM CREATOR STUDIO - ESTILOS SUPER ADMIN PANEL
+   MAGUM CREATOR STUDIO - ESTILOS SUPER ADMIN PANEL (TOKENS MAGUM)
    ========================================================================== */
-
-/* 1. TIPOGRAFÍA OFICIAL */
-@font-face {
-  font-family: 'Silverspoon';
-  src: local('Silverspoon-BoldItalic'), local('Silverspoon Bold Italic'), local('Silverspoon');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Silverspoon';
-  src: local('Silverspoon-Regular'), local('Silverspoon');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* 2. VARIABLES DE COLOR */
-:root {
-  /* Modo Claro Suave (Blanco rebajado, no cegador) */
-  --bg-app: #eaedf2;
-  --bg-card: #f6f8fb;
-  --border-color: #d1d8e2;
-  --border-card: #d5dce6;
-  
-  --text-main: #0f172a;
-  --text-muted: #526071;
-  
-  --brand-magenta: #FF00DB;
-  --brand-gold: #FDD344;
-  --brand-indigo: #210087;
-  --brand-deep: #080017;
-  
-  --status-online: #10b981;
-  --status-inactive: #94a3b8;
-  
-  --card-shadow: 0 2px 8px -1px rgba(15, 23, 42, 0.06), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
-  --card-shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
-  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  
-  --font-brand: 'Silverspoon', 'Montserrat', sans-serif;
-  --font-body: 'Montserrat', sans-serif;
-}
-
-/* Modo Oscuro (Por defecto en toda la plataforma) */
-body.dark-mode {
-  --bg-app: #080c14;
-  --bg-card: #0f172a;
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-card: rgba(255, 255, 255, 0.08);
-  
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  
-  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  --card-shadow-hover: 0 14px 35px rgba(0, 0, 0, 0.7), 0 0 18px rgba(255, 0, 219, 0.16);
-}
 
 * {
   margin: 0;
@@ -73,11 +15,12 @@ body.admin-body {
   min-height: 100vh;
   transition: background-color 0.3s ease, color 0.3s ease;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* 3. BARRA SUPERIOR SUPER ADMIN */
 .admin-topbar {
-  background: var(--bg-card);
+  background: rgba(255, 255, 255, 0.88);
   border-bottom: 1px solid var(--border-color);
   padding: 12px 28px;
   display: flex;
@@ -87,7 +30,12 @@ body.admin-body {
   position: sticky;
   top: 0;
   z-index: 100;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.dark-mode .admin-topbar {
+  background: rgba(12, 7, 20, 0.86);
 }
 
 .brand-group {
@@ -103,14 +51,14 @@ body.admin-body {
 }
 
 .badge-superadmin {
-  background: linear-gradient(135deg, var(--brand-indigo) 0%, var(--brand-magenta) 100%);
+  background: linear-gradient(135deg, var(--brand-magenta) 0%, var(--brand-indigo) 100%);
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 1.4px;
   padding: 5px 12px;
   border-radius: 50px;
-  box-shadow: 0 2px 10px rgba(255, 0, 219, 0.3);
+  box-shadow: 0 4px 14px rgba(255, 0, 219, 0.3);
 }
 
 .topbar-right {
@@ -157,9 +105,9 @@ body.dark-mode .admin-nav-tab:hover {
 }
 
 .admin-nav-tab.active {
-  background: linear-gradient(135deg, var(--brand-indigo) 0%, var(--brand-magenta) 100%);
+  background: linear-gradient(135deg, var(--brand-magenta) 0%, var(--brand-magenta-deep) 100%);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(255, 0, 219, 0.25);
+  box-shadow: 0 4px 14px rgba(255, 0, 219, 0.28);
 }
 
 /* Vistas del admin */
@@ -220,7 +168,7 @@ body.dark-mode .badge-billing-warn {
 .brand-logo-preview.admin-logo-preview {
   width: 220px;
   height: 70px;
-  background: #f8fafc;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   overflow: hidden;
@@ -237,7 +185,7 @@ body.dark-mode .badge-billing-warn {
 }
 
 .btn-brand-upload-admin {
-  background: var(--brand-indigo);
+  background: var(--brand-magenta);
   color: #fff;
   border: none;
   padding: 9px 18px;
@@ -253,8 +201,8 @@ body.dark-mode .badge-billing-warn {
 }
 
 .btn-brand-upload-admin:hover {
-  background: var(--brand-magenta);
-  box-shadow: 0 4px 14px rgba(255, 0, 219, 0.3);
+  background: var(--brand-magenta-deep);
+  box-shadow: 0 4px 14px rgba(255, 0, 219, 0.32);
 }
 
 .admin-color-row {
@@ -262,13 +210,9 @@ body.dark-mode .badge-billing-warn {
   align-items: center;
   gap: 14px;
   padding: 10px 14px;
-  background: #f8fafc;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-color);
   border-radius: 10px;
-}
-
-body.dark-mode .admin-color-row {
-  background: rgba(255,255,255,0.03);
 }
 
 .color-picker-input {
@@ -322,13 +266,9 @@ body.dark-mode .admin-color-row {
   align-items: center;
   gap: 10px;
   padding: 6px 14px 6px 8px;
-  background: #f8fafc;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-color);
   border-radius: 50px;
-}
-
-body.dark-mode .admin-profile-pill {
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .admin-avatar {
@@ -394,17 +334,35 @@ body.dark-mode .btn-admin-logout:hover {
 
 /* Banner de Cabecera */
 .admin-hero-banner {
-  background: var(--bg-card);
+  position: relative;
+  background:
+    radial-gradient(circle at 92% 15%, rgba(255, 0, 219, 0.14) 0%, transparent 48%),
+    radial-gradient(circle at 8% 95%, rgba(33, 0, 135, 0.16) 0%, transparent 48%),
+    var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 20px;
-  padding: 28px 32px;
+  border-radius: var(--radius-bento);
+  padding: 30px 34px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   flex-wrap: wrap;
   gap: 20px;
+  overflow: hidden;
+}
+
+.admin-hero-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 219, 0.55), rgba(253, 211, 68, 0.3), transparent);
+  pointer-events: none;
 }
 
 .hero-title {
@@ -423,9 +381,9 @@ body.dark-mode .btn-admin-logout:hover {
 }
 
 .btn-create-account {
-  background: linear-gradient(135deg, var(--brand-indigo) 0%, var(--brand-magenta) 100%);
+  background: linear-gradient(135deg, var(--brand-magenta) 0%, var(--brand-magenta-deep) 100%);
   color: #ffffff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 13px 24px;
   border-radius: 12px;
   font-family: var(--font-body);
@@ -435,7 +393,7 @@ body.dark-mode .btn-admin-logout:hover {
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 4px 18px rgba(255, 0, 219, 0.3);
+  box-shadow: var(--cta-shadow);
   transition: var(--transition);
 }
 
@@ -444,28 +402,33 @@ body.dark-mode .btn-admin-logout:hover {
   box-shadow: 0 6px 24px rgba(255, 0, 219, 0.45);
 }
 
-/* 5. TARJETAS DE ESTADÍSTICAS */
+/* 5. TARJETAS DE ESTADÍSTICAS (BENTO GLASS LUXURY) */
 .admin-stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 18px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .stat-card {
+  position: relative;
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  padding: 18px 20px;
+  border: 1px solid var(--border-card);
+  border-radius: 18px;
+  padding: 20px 22px;
   display: flex;
   align-items: center;
   gap: 16px;
   box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   transition: var(--transition);
+  overflow: hidden;
 }
 
 .stat-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  border-color: var(--border-spotlight);
   box-shadow: var(--card-shadow-hover);
 }
 
@@ -498,17 +461,18 @@ body.dark-mode .icon-blue { background: rgba(2, 132, 199, 0.2); color: #38bdf8; 
 }
 
 .stat-number {
-  font-size: 1.45rem;
+  font-size: 1.65rem;
   font-weight: 800;
-  line-height: 1.2;
-  margin-top: 2px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-top: 3px;
 }
 
 /* 6. BARRA DE FILTROS Y BÚSQUEDA */
 .filter-card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 18px 24px;
   display: flex;
   align-items: center;
@@ -516,6 +480,8 @@ body.dark-mode .icon-blue { background: rgba(2, 132, 199, 0.2); color: #38bdf8; 
   gap: 18px;
   margin-bottom: 22px;
   box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   flex-wrap: wrap;
 }
 
@@ -537,17 +503,13 @@ body.dark-mode .icon-blue { background: rgba(2, 132, 199, 0.2); color: #38bdf8; 
 .input-search {
   width: 100%;
   padding: 11px 40px 11px 42px;
-  background: #f8fafc;
+  background: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   font-family: var(--font-body);
   font-size: 0.88rem;
   color: var(--text-main);
   transition: var(--transition);
-}
-
-body.dark-mode .input-search {
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .input-search:focus {
@@ -588,7 +550,7 @@ body.dark-mode .input-search {
 
 .filter-select {
   padding: 9px 14px;
-  background: #f8fafc;
+  background: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   font-family: var(--font-body);
@@ -597,10 +559,6 @@ body.dark-mode .input-search {
   color: var(--text-main);
   cursor: pointer;
   transition: var(--transition);
-}
-
-body.dark-mode .filter-select {
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .filter-select:focus {
@@ -612,9 +570,11 @@ body.dark-mode .filter-select {
 .table-card {
   background: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 18px;
-  padding: 24px;
+  border-radius: var(--radius-bento);
+  padding: 24px 26px;
   box-shadow: var(--card-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
 }
 
 .table-header-info {
@@ -931,17 +891,13 @@ body.dark-mode .btn-delete-acc:hover {
 .form-input {
   width: 100%;
   padding: 10px 14px;
-  background: #f8fafc;
+  background: var(--bg-input);
   border: 1px solid var(--border-color);
   border-radius: 10px;
   font-family: var(--font-body);
   font-size: 0.88rem;
   color: var(--text-main);
   transition: var(--transition);
-}
-
-body.dark-mode .form-input {
-  background: rgba(255, 255, 255, 0.04);
 }
 
 .form-input:focus {
@@ -969,15 +925,11 @@ body.dark-mode .form-input {
 
 /* Configuración de Módulos en el Modal */
 .modules-config-box {
-  background: #f8fafc;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 16px;
   margin-top: 4px;
-}
-
-body.dark-mode .modules-config-box {
-  background: rgba(255, 255, 255, 0.03);
 }
 
 .modules-config-title {
@@ -1102,9 +1054,9 @@ body.dark-mode .icon-web { background: rgba(29, 78, 216, 0.2); }
 }
 
 .btn-submit-account {
-  background: linear-gradient(135deg, var(--brand-indigo) 0%, var(--brand-magenta) 100%);
+  background: linear-gradient(135deg, var(--brand-magenta) 0%, var(--brand-magenta-deep) 100%);
   color: #ffffff;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   padding: 11px 22px;
   border-radius: 10px;
   font-family: var(--font-body);
@@ -1114,7 +1066,7 @@ body.dark-mode .icon-web { background: rgba(29, 78, 216, 0.2); }
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 4px 15px rgba(255, 0, 219, 0.3);
+  box-shadow: var(--cta-shadow);
   transition: var(--transition);
 }
 

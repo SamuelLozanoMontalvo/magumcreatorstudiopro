@@ -1,36 +1,10 @@
 /* ==========================================================================
-   MAGUM CREATOR STUDIO - MODERN ANIMATED SIGN IN (21ST.DEV & MOTION STYLE)
+   MAGUM CREATOR STUDIO - MODERN ANIMATED SIGN IN (EDITORIAL MAGUM EDITION)
    ========================================================================== */
 
-@font-face {
-  font-family: 'Silverspoon';
-  src: local('Silverspoon-BoldItalic'), local('Silverspoon Bold Italic'), local('Silverspoon');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Silverspoon';
-  src: local('Silverspoon-Regular'), local('Silverspoon');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
-  --bg-deep: #030712;
-  --bg-input: #18181b;
-  --border-input: #27272a;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --brand-magenta: #FF00DB;
-  --brand-gold: #FDD344;
-  --brand-cyan: #06b6d4;
-  --brand-blue: #3b82f6;
-  --brand-indigo: #6366f1;
-  --font-brand: 'Silverspoon-BoldItalic', 'Silverspoon', 'Montserrat', sans-serif;
-  --font-body: 'Inter', 'Montserrat', system-ui, -apple-system, sans-serif;
+  --brand-cyan: #FF00DB;
+  --brand-blue: #9333EA;
 }
 
 * {
@@ -48,6 +22,7 @@ body.animated-login-body {
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* ==========================================================================
@@ -60,7 +35,7 @@ body.animated-login-body {
 }
 
 /* ==========================================================================
-   LADO IZQUIERDO: RIPPLE + ÓRBITAS + TEXTO CENTRAL
+   LADO IZQUIERDO: RIPPLE + ÓRBITAS + ATMÓSFERA EDITORIAL MAGUM
    ========================================================================== */
 .login-hero-side {
   flex: 1.15;
@@ -70,8 +45,20 @@ body.animated-login-body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(circle at center, #0b1329 0%, #030712 100%);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 0, 219, 0.16) 0%, rgba(33, 0, 135, 0.18) 34%, rgba(7, 4, 12, 0.96) 72%, #07040C 100%);
+  border-right: 1px solid rgba(255, 0, 219, 0.14);
+}
+
+.login-hero-side::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 78%);
+  pointer-events: none;
 }
 
 /* 1. Ondas Concéntricas (Ripple Effect) */
@@ -146,15 +133,15 @@ body.animated-login-body {
 
 .orbit-brand-title {
   font-family: var(--font-brand);
-  font-size: 1.55rem;
+  font-size: 1.65rem;
   font-style: italic;
   font-weight: 800;
-  letter-spacing: -0.3px;
-  line-height: 1.15;
-  background: linear-gradient(180deg, #ffffff 20%, rgba(255, 255, 255, 0.6) 100%);
+  letter-spacing: -0.4px;
+  line-height: 1.12;
+  background: linear-gradient(180deg, #ffffff 30%, #f5b8ee 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+  filter: drop-shadow(0 0 24px rgba(255, 0, 219, 0.25));
 }
 
 .orbit-brand-subtitle {
@@ -288,13 +275,39 @@ body.animated-login-body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 60px 48px;
-  background: #030712;
+  padding: 56px 44px;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 0, 219, 0.09) 0%, transparent 45%),
+    var(--bg-deep);
+  position: relative;
 }
 
 .form-wrapper-box {
   width: 100%;
   max-width: 440px;
+  position: relative;
+  background: var(--bg-glass-strong);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-bento);
+  padding: 40px 36px;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.65),
+    0 0 40px -12px rgba(255, 0, 219, 0.2),
+    0 1px 0 0 rgba(255, 255, 255, 0.08) inset;
+  overflow: hidden;
+}
+
+.form-wrapper-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 219, 0.65), rgba(253, 211, 68, 0.45), transparent);
+  pointer-events: none;
 }
 
 /* Cabecera del formulario con el Logo de Magum */
@@ -395,23 +408,23 @@ body.animated-login-body {
   padding: 12px 16px;
   background: var(--bg-input);
   border: 1px solid var(--border-input);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--text-main);
   font-size: 0.94rem;
   font-family: inherit;
   outline: none;
-  box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.15), 0px 1px 0px 0px rgba(25, 28, 33, 0.02);
+  box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.18);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .modern-input::placeholder {
-  color: #71717a;
+  color: #7c718f;
 }
 
 .modern-input:focus {
-  border-color: #52525b;
-  box-shadow: 0 0 0 2px rgba(82, 82, 91, 0.45);
-  background: #1f1f23;
+  border-color: var(--brand-magenta);
+  box-shadow: 0 0 0 3px rgba(255, 0, 219, 0.18);
+  background: #1a1129;
 }
 
 /* Toggle Password */
@@ -448,28 +461,30 @@ body.animated-login-body {
 .btn-modern-submit {
   position: relative;
   width: 100%;
-  height: 48px;
+  height: 50px;
   margin-top: 8px;
-  background: linear-gradient(to bottom right, #27272a 0%, #18181b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
+  background: linear-gradient(135deg, #FF00DB 0%, #B800A6 55%, #4A0080 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
   color: #ffffff;
   font-family: inherit;
   font-size: 0.96rem;
-  font-weight: 500;
+  font-weight: 700;
   letter-spacing: 0.3px;
   cursor: pointer;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0px 1px 0px 0px rgba(255, 255, 255, 0.2) inset, 0px -1px 0px 0px rgba(0, 0, 0, 0.4) inset;
-  transition: all 0.2s ease;
+  box-shadow: 0 10px 28px -6px rgba(255, 0, 219, 0.5), 0px 1px 0px 0px rgba(255, 255, 255, 0.25) inset;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-modern-submit:hover {
-  background: linear-gradient(to bottom right, #3f3f46 0%, #27272a 100%);
-  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #FF24E2 0%, #D100BC 55%, #5E00A3 100%);
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 14px 34px -6px rgba(255, 0, 219, 0.62);
 }
 
 .btn-modern-submit:active {
@@ -488,7 +503,7 @@ body.animated-login-body {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(to right, transparent, #06b6d4, transparent);
+  background: linear-gradient(to right, transparent, var(--brand-gold), transparent);
   opacity: 0;
   transition: opacity 0.35s ease;
   z-index: 3;
@@ -500,7 +515,7 @@ body.animated-login-body {
   left: 20%;
   right: 20%;
   height: 2px;
-  background: linear-gradient(to right, transparent, #6366f1, transparent);
+  background: linear-gradient(to right, transparent, #ffffff, transparent);
   filter: blur(2px);
   opacity: 0;
   transition: opacity 0.35s ease;
@@ -520,26 +535,26 @@ body.animated-login-body {
 
 .forgot-link {
   font-size: 0.88rem;
-  color: #3b82f6;
+  color: var(--brand-magenta-soft);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   transition: color 0.2s ease;
 }
 
 .forgot-link:hover {
-  color: #60a5fa;
+  color: #ffffff;
   text-decoration: underline;
 }
 
 /* ==========================================================================
-   MODALES (DISEÑO DARK GLASSMORPHISM SHADCN)
+   MODALES (DISEÑO DARK GLASSMORPHISM MAGUM)
    ========================================================================== */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(5, 2, 10, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -549,15 +564,15 @@ body.animated-login-body {
 }
 
 .modal-dark-box {
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 0, 219, 0.24);
+  border-radius: 18px;
   padding: 32px;
   width: 100%;
   max-width: 450px;
   text-align: center;
   position: relative;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 25px 55px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 0, 219, 0.12);
 }
 
 .modal-badge-icon {
